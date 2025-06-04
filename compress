@@ -1,0 +1,17 @@
+#!/bin/bash
+
+#node ~/compress.js
+optipng ~/scratch-gui/build/static/**/*.png
+##brotli -f --best --verbose -- ~/scratch-gui/build/**/*.js
+
+for file in $(find ~/scratch-gui/build/ -type f \( -iname \*.js -o -iname \*.svg -o -iname \*.html \)); do
+        echo "Compressing $file"
+        brotli -f --best -- "$file"
+        gzip -k -f --best "$file"
+        zstd -k -f -19 "$file"
+done
+for file in $(find ~/scratch-gui/build/ -type f \( -iname \*.map \)); do
+        echo "Compressing $file"
+        gzip -k -f --best "$file"
+        #zstd -k -f -19 "$file"
+done

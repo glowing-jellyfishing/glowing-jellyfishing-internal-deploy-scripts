@@ -2,11 +2,17 @@
 
 set -e
 
+sudo /usr/bin/systemctl stop turbowarp.org.service
+
 rm -r ~/old_production
 mkdir ~/old_production
-mv /var/www/turbowarp.org/* ~/old_production
-cp -r /var/www/staging.turbowarp.org/* /var/www/turbowarp.org
+mv /srv/turbowarp.org/* ~/old_production
+cp -r /srv/staging.turbowarp.org/* /srv/turbowarp.org
 
+mkdir -p /srv/turbowarp.org/.well-known
+cp -r ~/well-known/* /srv/turbowarp.org/.well-known/
+
+sudo /usr/bin/systemctl start turbowarp.org.service
 echo Pushed to production.
 
 ~/buildinfo

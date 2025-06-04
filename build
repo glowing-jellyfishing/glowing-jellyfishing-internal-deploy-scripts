@@ -2,9 +2,10 @@
 
 set -e
 
+export SOURCEMAP=source-map
+export NODE_OPTIONS=--max-old-space-size=4096
 export NODE_ENV=production
-export PLAUSIBLE_API=https://turbowarp.org/api/event
-export PLAUSIBLE_DOMAIN=turbowarp.org
+export ENABLE_SERVICE_WORKER=1
 
 pushd ~/scratch-gui
 npm run build

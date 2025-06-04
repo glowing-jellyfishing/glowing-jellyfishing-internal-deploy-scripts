@@ -30,10 +30,10 @@ fi
 cd ~/scratch-gui/
 pull $branch
 
-cd ~/scratch-vm/
-pull $branch
+#cd ~/scratch-vm/
+#pull $branch
 
-cd ~/scratch-render/
-pull $branch
+#cd ~/scratch-render/
+#pull $branch
 
 echo Synced files.
