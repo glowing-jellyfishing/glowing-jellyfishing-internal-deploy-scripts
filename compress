@@ -3,6 +3,7 @@
 #node ~/compress.js
 optipng ~/scratch-gui/build/static/**/*.png
 ##brotli -f --best --verbose -- ~/scratch-gui/build/**/*.js
+IFS=$'\n'
 
 for file in $(find ~/scratch-gui/build/ -type f \( -iname \*.js -o -iname \*.svg -o -iname \*.html \)); do
         echo "Compressing $file"
